@@ -18,9 +18,17 @@ app.use(
 app.use(express.json());
 app.use(cookieParser());
 
-app.get("/health", (_req, res) => {
-  res.json({ ok: true, service: "dermatrust-backend" });
-});
+const healthHandler = (_req: express.Request, res: express.Response) => {
+  res.status(200).json({
+    ok: true,
+    service: "dermatrust-backend",
+    timestamp: new Date().toISOString(),
+  });
+};
+
+app.get("/", healthHandler);
+app.get("/health", healthHandler);
+app.get("/api/health", healthHandler);
 
 app.use("/api", publicRouter);
 app.use("/api/admin", adminRouter);
